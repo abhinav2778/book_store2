@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f7fafc;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .inner-page-container {
+      max-width: 450px;
+      padding: 40px;
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+    .inner-page-container h2 {
+      font-size: 2.5rem;
+      color: #2d3748;
+      margin-bottom: 30px;
+      border-bottom: 3px solid #63b3ed;
+      padding-bottom: 15px;
+      display: inline-block;
+    }
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #4a5568;
+      font-size: 1.1rem;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #cbd5e0;
+      border-radius: 8px;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+    .form-group input:disabled {
+        background-color: #edf2f7;
+    }
+    .form-actions {
+      margin-top: 30px;
+    }
+    .form-actions button {
+      width: 100%;
+      padding: 14px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      font-weight: 700;
+      background-color: #63b3ed;
+      color: white;
+      box-shadow: 0 4px 10px rgba(99, 179, 237, 0.3);
+    }
+    .form-actions button:hover {
+      background-color: #4299e1;
+    }
+    .back-link {
+      margin-top: 25px;
+      font-size: 1rem;
+    }
+    .back-link a {
+      color: #3182ce;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .back-link a:hover {
+      text-decoration: underline;
+    }
+    .error {
+        color: #e53e3e;
+        text-align: center;
+        margin-top: 15px;
+        font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="inner-page-container">
+    <h2>Admin Login</h2>
+    <form id="admin-login-form">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" value="admin" disabled>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" required placeholder="Enter admin password">
+      </div>
+      <div class="form-actions">
+        <button type="submit">Login</button>
+      </div>
+      <p id="error-message" class="error hidden"></p>
+    </form>
+    <p class="back-link">
+        <a href="login.html">← Back to User Login</a>
+    </p>
+  </div>
+
+  <script>
+    document.getElementById('admin-login-form').addEventListener('submit', function(event) {
+        event.preventDefault();
+        const passwordInput = document.getElementById('password');
+        const errorMessage = document.getElementById('error-message');
+        
+        // This is a hardcoded password for our simulation.
+        const correctPassword = 'admin'; 
+
+        if (passwordInput.value === correctPassword) {
+            // On successful login, redirect to the admin dashboard.
+            window.location.href = 'admin_dashboard.html';
+        } else {
+            errorMessage.textContent = 'Incorrect password.';
+            errorMessage.classList.remove('hidden');
+        }
+    });
+  </script>
+</body>
+</html>

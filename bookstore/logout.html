@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logout</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #fef3c7; /* Light yellow background */ margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .inner-page-container {
+            max-width: 500px;
+            padding: 40px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+        .inner-page-container h2 {
+            font-size: 2.5rem;
+            color: #2d3748;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #fbd38d; /* Yellow border */
+            padding-bottom: 15px;
+            display: inline-block;
+        }
+        .message-success {
+            color: #38a169;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="inner-page-container">
+        <h2>Logout Successful</h2>
+        <p class="message-success">You have been successfully logged out.</p>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Clear all data from local storage
+            localStorage.clear();
+            // In a real application, you would also clear session data on the server
+        });
+    </script>
+</body>
+</html>
